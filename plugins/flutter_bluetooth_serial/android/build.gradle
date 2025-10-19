@@ -1,0 +1,30 @@
+// build.gradle del módulo Android del plugin (actualizado para AGP moderno)
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace "io.github.edufolly.flutterbluetoothserial"   // ← requerido por AGP 7/8
+    compileSdkVersion 34
+
+    defaultConfig {
+        minSdkVersion 21
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+    // No fijamos buildToolsVersion: que lo resuelva el SDK
+}
+
+// Usa los repos de nivel raíz (google(), mavenCentral()) definidos por Flutter.
+// Eliminamos buildscript {} y jcenter() obsoletos.
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
